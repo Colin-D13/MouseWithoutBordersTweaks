@@ -8,6 +8,7 @@ A patch set for PowerToys Mouse Without Borders (MWB), plus Windows tools around
   - New files in `Core/`: `EdgePush`, `RawPush`, `EdgeStats`, `MouseMoveCoalescer`, `Tweaks`.
 - `apply.ps1`: builds the DLL for the installed PowerToys version and swaps it in (see below). `-Revert` restores the stock DLL.
 - `MouseWithoutBorders.csproj`: a standalone build of the MWB DLL against the installed PowerToys DLLs.
+- `setup/`: MwbSetup.exe, a one-click installer for another PC with everything embedded. Build it with `setup\build.ps1`.
 - `settingsgui/` (MwbSettings.exe), `streamdeck/` (Stream Deck plugin): .NET Framework 4.8 tools, built with the SDK in `dotnet\`.
 
 ## What apply.ps1 does

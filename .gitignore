@@ -7,6 +7,7 @@ obj/
 out/
 *.exe
 *.exe.config
+setup/payload.zip
 
 # Local state
 settings.ini
