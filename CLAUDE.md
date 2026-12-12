@@ -8,7 +8,7 @@ A patch set for PowerToys Mouse Without Borders (MWB), plus Windows tools around
   - New files in `Core/`: `EdgePush`, `RawPush`, `EdgeStats`, `MouseMoveCoalescer`, `Tweaks`.
 - `apply.ps1`: builds the DLL for the installed PowerToys version and swaps it in (see below). `-Revert` restores the stock DLL.
 - `MouseWithoutBorders.csproj`: a standalone build of the MWB DLL against the installed PowerToys DLLs.
-- `autopatch/` (MwbAutoPatch.exe), `settingsgui/` (MwbSettings.exe), `streamdeck/` (Stream Deck plugin): .NET Framework 4.8 tools, built with the SDK in `dotnet\`.
+- `settingsgui/` (MwbSettings.exe), `streamdeck/` (Stream Deck plugin): .NET Framework 4.8 tools, built with the SDK in `dotnet\`.
 
 ## What apply.ps1 does
 1. Installs the .NET SDK into `dotnet\` if it's missing.
@@ -38,4 +38,4 @@ A patch set for PowerToys Mouse Without Borders (MWB), plus Windows tools around
   - While the cursor is pushed against an edge, the low-level hook reports positions past it. Treat "on the border" as a range (`edgeAt`).
   - Raw input counts are scaled by the Windows pointer speed.
   - Don't inject test input while the user is moving the mouse.
-- Ask before side effects: restarting PowerToys or Stream Deck, writing registry Run keys, or editing PowerToys/Stream Deck settings.
+- Ask before side effects: restarting PowerToys or Stream Deck, or editing PowerToys/Stream Deck settings.

@@ -1,6 +1,6 @@
 # Mouse Without Borders Tweaks
 
-Patches for PowerToys **Mouse Without Borders** (MWB). The DLL is rebuilt from the matching PowerToys source, and the patch is re-applied automatically after updates. Built on [PowerToys](https://github.com/microsoft/PowerToys) (MIT); not affiliated with Microsoft.
+Patches for PowerToys **Mouse Without Borders** (MWB). The DLL is rebuilt from the matching PowerToys source; re-run `apply.ps1` after each PowerToys update. Built on [PowerToys](https://github.com/microsoft/PowerToys) (MIT); not affiliated with Microsoft.
 
 ## Features
 - **4k/8k polling fix**: mouse moves sent to the other PC are merged, so high-polling mice don't lag it.
@@ -10,7 +10,6 @@ Patches for PowerToys **Mouse Without Borders** (MWB). The DLL is rebuilt from t
   - It follows the Easy Mouse setting: Enabled = flick or push alone, Ctrl/Shift = hold that key too, Disabled = never.
 - **Primary monitor edges**: only the primary monitor's free edges switch PCs, and the cursor lands back on it.
 - **Remote input passthrough**: input from Parsec and other remote-desktop apps stays on the PC. It isn't forwarded and doesn't switch machines.
-- **Auto re-patch**: `MwbAutoPatch.exe` runs at login, notices PowerToys updates (including mid-session) and re-applies the patch, with a notification.
 - **Settings window**: `MwbSettings.exe` has sliders for every setting. Its test mode shows what MWB measured on each edge hit (drag vs push, peak vs needed) without switching.
 - **Stream Deck plugin**:
   - *Game Lock* toggles PowerToys' "Disable Easy Mouse when the foreground window is fullscreen".
@@ -30,7 +29,7 @@ Settings live in `settings.ini` next to `apply.ps1` and are re-read within a sec
 
 ## Setup with Claude Code
 - Open the repo in [Claude Code](https://claude.com/claude-code) and run `/mwb-setup` (in `.claude/skills/mwb-setup/`).
-  - It checks prerequisites, patches MWB, builds the tools, and can set up auto re-patching and the Stream Deck plugin.
+  - It checks prerequisites, patches MWB, builds the tools, and can set up the Stream Deck plugin.
   - It asks before each change.
 - `CLAUDE.md` gives Claude the project layout, build steps and known gotchas.
 
@@ -41,12 +40,9 @@ You need Windows 10/11, PowerToys (per-user install), Git and PowerShell 5.1.
    - downloads the .NET SDK to `dotnet\`,
    - clones the matching PowerToys tag and applies `mwb.patch`,
    - builds the DLL, backs up the stock DLL (`.orig-<version>`) and restarts PowerToys.
-3. Build the tools next to it:
-   - `dotnet\dotnet.exe build autopatch\MwbAutoPatch.csproj -c Release -o .`
-   - `dotnet\dotnet.exe build settingsgui\MwbSettings.csproj -c Release -o .`
-4. Run `MwbAutoPatch.exe --install` to start it at login (`--uninstall` removes it).
+3. Build the settings window next to it: `dotnet\dotnet.exe build settingsgui\MwbSettings.csproj -c Release -o .`
 
-`apply.ps1 -Revert` puts the stock DLL back and stops the automatic re-patching.
+PowerToys updates replace the patched DLL: run `apply.ps1` again afterwards. `apply.ps1 -Revert` puts the stock DLL back.
 
 ## Stream Deck
 1. Build `streamdeck\MwbToggle.csproj`.

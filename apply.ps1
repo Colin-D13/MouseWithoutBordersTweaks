@@ -4,16 +4,15 @@
   - Monitor 1 (primary) is the main screen: its free edges switch machines and the cursor returns onto it.
   - Edge resistance: the cursor has to hit a screen edge fast enough to switch PCs (EdgeSwitchSpeed).
   Settings live in settings.ini next to this script and apply without a restart.
-  PowerToys updates overwrite the patch; MwbAutoPatch.exe re-runs this automatically.
+  PowerToys updates overwrite the patch; run this again after each PowerToys update.
 
     .\apply.ps1          rebuild MWB for the installed PowerToys version and install it
-    .\apply.ps1 -Revert  put the original DLL back (also stops MwbAutoPatch.exe re-applying it)
+    .\apply.ps1 -Revert  put the original DLL back
 #>
 param([switch]$Revert)
 
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$disabledMarker = Join-Path $root 'disabled'
 $pt = Join-Path $env:LOCALAPPDATA 'PowerToys'
 $dll = Join-Path $pt 'PowerToys.MouseWithoutBorders.dll'
 $ver = (Get-Item $dll).VersionInfo.FileVersion
@@ -28,7 +27,7 @@ function Restart-PowerToys([scriptblock]$WhileStopped) {
         & $WhileStopped
     }
     finally {
-        # Run from MwbAutoPatch.exe or your own terminal. Run from inside an app container (e.g. an AI assistant's shell),
+        # Run from your own terminal. Run from inside an app container (e.g. an AI assistant's shell),
         # PowerToys would start inside that container too.
         Start-Process (Join-Path $pt 'PowerToys.exe')
     }
@@ -37,12 +36,10 @@ function Restart-PowerToys([scriptblock]$WhileStopped) {
 if ($Revert) {
     if (-not (Test-Path $backup)) { throw "No original DLL backed up for $ver ($backup)." }
     Restart-PowerToys { Copy-Item $backup $dll -Force }
-    Set-Content $disabledMarker 'Created by apply.ps1 -Revert; run apply.ps1 to re-enable.'
     "Restored original Mouse Without Borders $ver."
     return
 }
 
-if (Test-Path $disabledMarker) { Remove-Item $disabledMarker }
 if (-not (Test-Path $backup)) { Copy-Item $dll $backup }
 
 $work = Join-Path $root "build\$ver"
